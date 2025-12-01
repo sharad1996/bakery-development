@@ -9,10 +9,19 @@ import { Link } from "react-router-dom";
 
 import mp4 from "../assets/bakeryvideo.mp4";
 
-import { AboutDataCard, AboutDataCard2,AboutDataCard3,AboutDataCard4 } from "../../data.js";
+import foodbackground from "../assets/foodbackground.webp";
+
+import {
+  AboutDataCard,
+  AboutDataCard2,
+  AboutDataCard3,
+  AboutDataCard4,
+} from "../../data.js";
 import Testimonal from "./Testimonal.jsx";
 
 const About = () => {
+  const handleButtonData = (da) => {};
+
   return (
     <div className="mb-20">
       <AboutHeroSection />
@@ -21,7 +30,8 @@ const About = () => {
         <div className="w-[60%] mx-10 mb-10">
           <img
             className=" md:w-[80%]  rounded-2xl   h-120 object-cover"
-            src={`${imag}`}AboutDataCard3
+            src={`${imag}`}
+            AboutDataCard3
           />
         </div>
         <div className="w-[80%] h-120 lg:mb-20 md:mb-30 mb-90 mx-15 ">
@@ -122,45 +132,59 @@ const About = () => {
         })}
       </div>
 
-     <div className="grid lg:grid-cols-4 grid-cols-2 gap-10 mx-10 mb-20">
-         {   AboutDataCard3.map((item,index)=>(
+      <div className="grid lg:grid-cols-4 grid-cols-2 gap-10 mx-10 mb-20">
+        {AboutDataCard3.map((item, index) => (
+          <div
+            className={`lg:w-70 lg:h-100   ${
+              index % 2 === 0 ? "mt-20" : ""
+            } hover:scale-y-105 `}
+            key={item.id}
+          >
+            <img className="rounded-2xl" src={item.image} />
+          </div>
+        ))}
+      </div>
 
-              <div className={`lg:w-70 lg:h-100   ${index%2 ===0 ? "mt-20" : ""} hover:scale-y-105 `} key={item.id}>
+      <div className="grid lg:grid-cols-4 grid-cols-2 mb-20">
+        {AboutDataCard4.map((item) => (
+          <div key={item.id}>
+            <h1 className="text-center mb-3 text-4xl mb-1">{item.name}</h1>
+            <p className="text-center text-orange-300 mb-1">
+              {item.description}
+            </p>
+          </div>
+        ))}
+      </div>
 
-                  <img className="rounded-2xl" src={item.image} />
+      <div>
+        <h3 className="text-center mb-3">TESTIMONIALS</h3>
 
-              </div>
-         ))
+        <h1 className="text-center mb-8">
+          Real Stories from Real Food Lovers.
+        </h1>
 
-         }
-     </div>
+        <Testimonal />
+      </div>
 
+      <div
+        style={{ backgroundImage: `url(${foodbackground})` }}
+        className="w-full h-[500px] bg-cover bg-center flex flex-col justify-center items-center"
+      >
+        <p className="text-center my-16 mb-8 text-white">DISCOVER OUR DELIGHTS</p>
 
-     <div className="grid lg:grid-cols-4 grid-cols-2 mb-20">
-        {
-          AboutDataCard4.map((item)=>(
-              <div key={item.id}>
+        <h1 className="text-center mb-8 text-white text-4xl">Let’s Build Something Delicious, Together</h1>
 
-              <h1 className="text-center mb-3 text-4xl mb-1">{item.name}</h1>
-              <p className="text-center text-orange-300 mb-1">{item.description}</p>
+        <p className="mb-5  text-white text-center md:mx-40 mx-10">
+          Becoming a part of the Shree Gangour Sweets franchise network is
+          simple. Reach out to us to learn more about the requirements and start
+          your journey toward owning a thriving business. Take the first step
+          today, become a franchise partner and spread the joy of Shree Gangour
+          Sweets to your city!
+        </p>
 
+         <Link className="bg-gray-900 w-86 rounded-xl h-10 px-4 py-2 text-white text-center " to="#">BECOME A FRANCHISE PARTNER TODAY!</Link>
 
-
-              </div>
-          ))
-        }
-     </div>
-
-     <div>
-          <h3 className="text-center">TESTIMONIALS</h3>
-
-          <h1 className="text-center">Real Stories from Real Food Lovers.</h1>
-
-          <Testimonal />
-
-     </div>
-
-
+      </div>
     </div>
   );
 };

@@ -12,6 +12,9 @@ import SnacksProducts from "./pages/SnacksProducts.jsx";
 import SweetProducts from "./pages/SweetProducts.jsx";
 import BakeryProduct from "./pages/BakeryProduct.jsx";
 import NamkeenProducts from "./pages/NamkeenProducts.jsx";
+import Login from "./components/Login.jsx";
+
+import Register from "./components/Register.jsx"
 
 const App = () => {
   const router = createBrowserRouter([
@@ -35,6 +38,10 @@ const App = () => {
         { path: "/bakery", element: <BakeryProduct /> },
 
         { path: "/snacks", element: <SnacksProducts /> },
+
+        {path:'/login', element:<Login />},
+
+        {path:'/register', element:<Register/>}
       ],
     },
   ]);

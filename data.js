@@ -72,6 +72,24 @@ import aboutsec3 from "./src/assets/aboutsection3.jpg";
 import aboutsec4 from "./src/assets/aboutsection4.jpg";
 
 
+import home1 from "./src/assets/home/homeimg1.png";
+
+import home2 from "./src/assets/home/homeimg2.png";
+
+import home3 from "./src/assets/home/homeimg3.png";
+
+import homesec1 from "./src/assets/home/homesec1.svg";
+
+import homesec2 from "./src/assets/home/homesec2.svg";
+
+import homesec3 from "./src/assets/home/homesec3.svg";
+
+import homesec4 from "./src/assets/home/homesec4.svg";
+
+
+
+
+
 
 
 
@@ -387,12 +405,12 @@ const TestimonalData = [
     },
     {
       id:"2",
-      description:"Fresh flavors bring people together, creating unforgettable moments around every meal. From bright spices to comforting textures, every bite tells a story of love, culture, and celebration. Good food warms the heart, inspires joy, and turns ordinary days into cherished memories.",
+      description:"India Gate is a famous monument in New Delhi, built to honor soldiers of the Indian Army. Surrounded by gardens and evening lights, it attracts thousands of visitors every day and remains a popular tourist and picnic destination.Fresh flavors bring people together, creating unforgettable moments around every meal. From bright spices to comforting textures, every bite tells a story of love, culture, and celebration. Good food warms the heart, inspires joy, and turns ordinary days into cherished memories.",
       author:"Mehrukh Ibrahim"
     },
     {
        id:"3",
-       description:"Fresh flavors bring people together, creating unforgettable moments around every meal. From bright spices to comforting textures, every bite tells a story of love, culture, and celebration. Good food warms the heart, inspires joy, and turns ordinary days into cherished memories.",
+       description:"Fresh flavors bring people together, creating unforgettable  India Gate is a famous monument in New Delhi, built to honor soldiers of the Indian Army. Surrounded by gardens and evening lights, it attracts thousands of visitors every day and remains a popular tourist and picnic destination.moments around every meal. From bright spices to comforting textures, every bite tells a story of love, culture, and celebration. Good food warms the heart, inspires joy, and turns ordinary days into cherished memories.",
        author:"Purnendu Sinha"
     },
     {
@@ -402,27 +420,27 @@ const TestimonalData = [
    },
    {
     id:"5",
-    description:"Fresh flavors bring people together, creating unforgettable moments around every meal. From bright spices to comforting textures, every bite tells a story of love, culture, and celebration. Good food warms the heart, inspires joy, and turns ordinary days into cherished memories.",
+    description:"India Gate is a famous monument in New Delhi, built to honor soldiers of the Indian Army. Surrounded by gardens and evening lights, it attracts thousands of visitors every day and remains a popular tourist and picnic destination.Fresh flavors bring people together, creating unforgettable moments around every meal. From bright spices to comforting textures, every bite tells a story of love, culture, and celebration. Good food warms the heart, inspires joy, and turns ordinary days into cherished memories.",
     author:"CYNERA DEMELO"
    },
    {
     id:"6",
-    description:"Fresh flavors bring people together, creating unforgettable moments around every meal. From bright spices to comforting textures, every bite tells a story of love, culture, and celebration. Good food warms the heart, inspires joy, and turns ordinary days into cherished memories.",
+    description:"India Gate is a famous monument in New Delhi, built to honor soldiers of the Indian Army. Surrounded by gardens and evening lights, it attracts thousands of visitors every day and remains a popular tourist and picnic destination. Fresh flavors bring people together, creating unforgettable moments around every meal. From bright spices to comforting textures, every bite tells a story of love, culture, and celebration. Good food warms the heart, inspires joy, and turns ordinary days into cherished memories.",
     author:"SAROJ KUMAR MAHAPATRA"
    },
    {
     id:"7",
-    description:"Fresh flavors bring people together, creating unforgettable moments around every meal. From bright spices to comforting textures, every bite tells a story of love, culture, and celebration. Good food warms the heart, inspires joy, and turns ordinary days into cherished memories.",
+    description:"India Gate is a famous monument in New Delhi, built to honor soldiers of the Indian Army. Surrounded by gardens and evening lights, it attracts thousands of visitors every day and remains a popular tourist and picnic destination. Fresh flavors bring people together, creating unforgettable moments around every meal. From bright spices to comforting textures, every bite tells a story of love, culture, and celebration. Good food warms the heart, inspires joy, and turns ordinary days into cherished memories.",
     author:"ADITYA BHATIA"
   },
   {
     id:"8",
-    description:"Fresh flavors bring people together, creating unforgettable moments around every meal. From bright spices to comforting textures, every bite tells a story of love, culture, and celebration. Good food warms the heart, inspires joy, and turns ordinary days into cherished memories.",
+    description:"India Gate is a famous monument in New Delhi, built to honor soldiers of the Indian Army. Surrounded by gardens and evening lights, it attracts thousands of visitors every day and remains a popular tourist and picnic destination.Fresh flavors bring people together, creating unforgettable moments around every meal. From bright spices to comforting textures, every bite tells a story of love, culture, and celebration. Good food warms the heart, inspires joy, and turns ordinary days into cherished memories.",
     author:"SANJEEV GUPTA"
  },
  {
   id:"9",
-  description:"Fresh flavors bring people together, creating unforgettable moments around every meal. From bright spices to comforting textures, every bite tells a story of love, culture, and celebration. Good food warms the heart, inspires joy, and turns ordinary days into cherished memories.",
+  description:"India Gate is a famous monument in New Delhi, built to honor soldiers of the Indian Army. Surrounded by gardens and evening lights, it attracts thousands of visitors every day and remains a popular tourist and picnic destination. Fresh flavors bring people together, creating unforgettable moments around every meal. From bright spices to comforting textures, every bite tells a story of love, culture, and celebration. Good food warms the heart, inspires joy, and turns ordinary days into cherished memories.",
   author:"ALLWYN ALMEIDA"
 },
 {
@@ -432,4 +450,57 @@ const TestimonalData = [
 }
 ]
 
-export { SnackDummyApi, NamkeenDummyApi, SweetDummyApi, BakeryDummyApi,AboutDataCard,AboutDataCard2,AboutDataCard3,AboutDataCard4,TestimonalData};
+
+
+const homedata1 = [
+    {
+      id:"1",
+      name:"Indian Authentic Food",
+      image:home1,
+      description:"Savour the fresh spices and rich aromas that define our legacy of the Best Indian street food in Dubai."
+    },
+
+    {
+      id:"2",
+      name:"Specialist Sweets",
+      image:home2,
+      description:"From timeless classics to modern creations, our sweets are crafted to perfection, loved by generations."
+    },
+    {
+      id:"3",
+      name:"Premium Packaged Food",
+      image:home3,
+      description:"Our beautifully packaged food and catering services Dubai deliver the essence of India wherever you want."
+    }
+]
+
+
+const homedata2 = [
+     {
+       id:"1",
+       name:"Free UAE Shipping",
+       image:homesec1,
+       description:"Fast and reliable delivery"
+     },
+
+     {
+      id:"2",
+      name:"Fresh & Local",
+      image:homesec2,
+      description:"Freshly prepared right here"
+    },
+    {
+      id:"3",
+      name:"Premium Quality",
+      image:homesec3,
+      description:"Luxury Packaging"
+    },
+    {
+      id:"4",
+      name:"Luxury Packaging",
+      image:homesec4,
+      description:"Beautifully packed sweets"
+    }
+]
+
+export { SnackDummyApi, NamkeenDummyApi,homedata1,homedata2, SweetDummyApi, BakeryDummyApi,AboutDataCard,AboutDataCard2,AboutDataCard3,AboutDataCard4,TestimonalData};

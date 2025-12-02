@@ -1,4 +1,4 @@
-import { RouterProvider, createBrowserRouter } from "react-router-dom";
+import { RouterProvider, Route, createBrowserRouter } from "react-router-dom";
 
 import ApplyLayout from "./components/layout/ApplyLayout.jsx";
 
@@ -14,7 +14,17 @@ import BakeryProduct from "./pages/BakeryProduct.jsx";
 import NamkeenProducts from "./pages/NamkeenProducts.jsx";
 import Login from "./components/Login.jsx";
 
-import Register from "./components/Register.jsx"
+import Register from "./components/Register.jsx";
+import Admin from "./components/Admin.jsx";
+import User from "./components/User.jsx";
+
+import { Toaster } from "react-hot-toast";
+
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import RoleRoute from "./components/RoleRoute.jsx";
+
+import PublicRoute from "./components/PublicRoute.jsx";
+import AddProduct from "./pages/AddProduct.jsx";
 
 const App = () => {
   const router = createBrowserRouter([
@@ -39,14 +49,51 @@ const App = () => {
 
         { path: "/snacks", element: <SnacksProducts /> },
 
-        {path:'/login', element:<Login />},
+        {
+          path: "/login",
+          element: (
 
-        {path:'/register', element:<Register/>}
+           <PublicRoute>
+            <Login />
+          </PublicRoute>
+          ),
+        },
+        ,
+        { path: "/register", element:  ( <PublicRoute> <Register /></PublicRoute> ) },
+
+        {
+          path: "/user",
+          element: (
+            <ProtectedRoute>
+              <RoleRoute role="user">
+                <User />
+              </RoleRoute>
+            </ProtectedRoute>
+          ),
+        },
+
+        {
+          path: "/admin",
+          element: (
+            <ProtectedRoute>
+              <RoleRoute role="admin">
+                <Admin />
+              </RoleRoute>
+            </ProtectedRoute>
+          ),
+        },
+
+        {path:"/addproduct", element:<AddProduct />}
       ],
     },
   ]);
 
-  return <RouterProvider router={router}></RouterProvider>;
+  return (
+    <>
+      <Toaster />
+      <RouterProvider router={router}></RouterProvider>{" "}
+    </>
+  );
 };
 
 export default App;

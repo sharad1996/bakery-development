@@ -5,6 +5,8 @@ import React from 'react'
 import { useState } from 'react';
 import { post } from '../Services/ApiEndPoints';
 
+import toast from 'react-hot-toast';
+
 const Register = () => {
 
     const [name,setName] = useState("") ;
@@ -14,7 +16,7 @@ const Register = () => {
     const [password,setPassword] = useState("");
 
 
-    const [role,setRole] = useState("");
+    const [role,setRole] = useState("user");
 
 
 
@@ -30,12 +32,26 @@ const Register = () => {
 
         const res = await post('/api/auth/register',{name,email,password,role});
 
-        console.log("res",res) ;
-        
+
+      if(res.status === 201){
+
+         toast.error(res?.data?.message);
+
+      }
+      else{
+
+            toast.success(res?.data?.message)
+      }
+
+
+
+
+
 
       } catch (error) {
 
-        console.log(error) ;
+            console.log(error)
+           toast.error("Something went wrong");
 
 
       }
@@ -48,30 +64,31 @@ const Register = () => {
 
 
   return (
-    <div>
+    <div className='flex justify-center min-h-screen px-4 bg-gray-100 px-4 '>
 
-      <form onClick={handleSubmit}>
+      <form onSubmit={handleSubmit} className='w-100 h-110 shadow-lg p-8 my-20 shadow-white flex-col justify-center items-center gap-6'>
 
-          <div>
+         <h1 className='text-center text-gray-500 text-xl'>Sign up</h1>
+          <div className='flex flex-col w-full gap-1 mb-3'>
               <label htmlFor='name' >Name</label>
-              <input onChange={(e)=>setName(e.target.value)} type="text" placeholder='Enter your name' id="name" />
+              <input required className='border border-gray-300 rounded-md px-3 py-2 outline-none focus:ring-2 focus:ring-green-400' onChange={(e)=>setName(e.target.value)} type="text" placeholder='Enter your name' id="name" />
           </div>
 
-          <div>
+          <div className='flex flex-col w-full gap-1 mb-3'>
               <label htmlFor='email' >Email</label>
-              <input onChange={(e)=>setEmail(e.target.value)} type="email" placeholder='Enter your email' id="email" />
+              <input required className='border border-gray-300 rounded-md px-3 py-2 outline-none focus:ring-2 focus:ring-green-400' onChange={(e)=>setEmail(e.target.value)} type="email" placeholder='Enter your email' id="email" />
           </div>
-          <div>
+          <div className='flex flex-col w-full gap-1 mb-3'>
               <label htmlFor='password' >Password</label>
-              <input onChange={(e)=>setPassword(e.target.value)} type="password" placeholder='Enter your password' id="password" />
+              <input required className='border border-gray-300 rounded-md px-3 py-2 outline-none focus:ring-2 focus:ring-green-400' onChange={(e)=>setPassword(e.target.value)} type="password" placeholder='Enter your password' id="password" />
           </div>
-          <select onChange={(e)=> setRole(e.target.value)}>
+          <select className='flex flex-col w-full gap-1 mb-3 border border-gray-300 rounded-md px-3 py-2 outline-none focus:ring-2 focus:ring-green-400' onChange={(e)=> setRole(e.target.value)}>
               <option value={"user"}>user</option>
 
               <option value={"admin"}>admin</option>
           </select>
 
-          <button type='button'>Signup</button>
+          <button className='bg-green-500 p-3  rounded-xl' type='submit'>Signup</button>
       </form>
 
     </div>

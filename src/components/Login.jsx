@@ -6,6 +6,8 @@ import { post } from "../Services/ApiEndPoints";
 import {toast} from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
+import { Link } from "react-router-dom";
+
 const Login = () => {
   const [email, setEmail] = useState("");
 
@@ -43,7 +45,7 @@ const Login = () => {
   else{
       navigate("/user");
 
-      
+
   }
 
 
@@ -89,6 +91,9 @@ const Login = () => {
           </div>
 
           <button className='bg-green-400 p-4 w-40  rounded-xl' type="submit">Login</button>
+
+          <p>Do not have an Account ?</p>
+          <h3>Register Now</h3>  <Link className="bg-green-400 p-4 w-40 hover:bg-green-200  rounded-xl"  to="/register">Register</Link>
       </form>
 
     </div>

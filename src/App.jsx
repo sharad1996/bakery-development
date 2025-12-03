@@ -25,6 +25,7 @@ import RoleRoute from "./components/RoleRoute.jsx";
 
 import PublicRoute from "./components/PublicRoute.jsx";
 import AddProduct from "./pages/AddProduct.jsx";
+import UpdateProduct from "./pages/UpdateProduct.jsx";
 
 const App = () => {
   const router = createBrowserRouter([
@@ -83,7 +84,9 @@ const App = () => {
           ),
         },
 
-        {path:"/addproduct", element:<AddProduct />}
+        {path:"/addproduct", element:<AddProduct />},
+
+        {path:"/updateproduct/:id", element:<UpdateProduct />}
       ],
     },
   ]);

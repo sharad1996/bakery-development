@@ -1,24 +1,47 @@
 import React, { useRef } from "react";
-import emailjs from "@emailjs/browser";
+
+
+import { useState } from "react";
+import { post } from "../Services/ApiEndPoints";
+
+import {toast} from "react-hot-toast";
 
 export const Contact = () => {
-  const form = useRef();
 
-  const sendEmail = (e) => {
-    e.preventDefault();
+  const [name,setName] = useState("");
 
-    emailjs
-      .sendForm("service_qfhi0ab", "template_nt61z5w", form.current, {
-        publicKey: "VZ6jEdJ1gcsjqqhWl",
-      })
-      .then(
-        () => {
-          console.log("SUCCESS!");
-        },
-        (error) => {
-          console.log("FAILED...", error.text);
-        }
-      );
+  const [email,setEmail] = useState("");
+
+  const [message,setMessage] = useState("");
+
+
+
+  const sendEmail = async(e) => {
+
+      e.preventDefault();
+
+      try {
+
+          const res = await post('/api/contact',{name,email,message});
+
+
+          toast.success(res?.data?.message);
+
+          setName("");
+          setEmail("");
+          setMessage("");
+
+          
+
+
+      } catch (error) {
+
+           console.log(error);
+
+
+      }
+
+
   };
 
   return (
@@ -29,14 +52,15 @@ export const Contact = () => {
 
       <form
         className="w-full max-w-[400px] bg-white shadow-md rounded-xl p-8 flex flex-col gap-4"
-        ref={form}
+
         onSubmit={sendEmail}
       >
         <label className="font-semibold">Name</label>
         <input
           className="border border-gray-300 rounded-md px-3 py-2 outline-none focus:ring-2 focus:ring-green-400"
           type="text"
-          name="user_name"
+          onChange={(e)=>setName(e.target.value)}
+          name="name"
           required
         />
 
@@ -44,7 +68,8 @@ export const Contact = () => {
         <input
           className="border border-gray-300 rounded-md px-3 py-2 outline-none focus:ring-2 focus:ring-green-400"
           type="email"
-          name="user_email"
+          onChange={(e)=>setEmail(e.target.value)}
+          name="email"
           required
         />
 
@@ -52,14 +77,15 @@ export const Contact = () => {
         <textarea
           className="border border-gray-300 rounded-md px-3 py-2 h-24 resize-none outline-none focus:ring-2 focus:ring-green-400"
           name="message"
+          onChange={(e)=>setMessage(e.target.value)}
           required
         ></textarea>
 
-        <input
+        <button
           type="submit"
           value="Send"
           className="mt-4 bg-green-500 text-white font-semibold rounded-md px-4 py-2 cursor-pointer hover:bg-green-600 transition"
-        />
+        >Send </button>
       </form>
     </div>
   );

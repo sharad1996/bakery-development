@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 
 import { Link } from "react-router-dom";
 
@@ -16,14 +16,27 @@ import { FaRegHeart } from "react-icons/fa";
 
 import { FaCartPlus } from "react-icons/fa";
 
+import Admin from "./Admin.jsx";
+
+import User from "./User.jsx";
+
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+
+  let data = JSON.parse(localStorage.getItem("userinfo"));
+
+  const navigate = useNavigate();
 
   const toggleFun = () => {
     setOpen(!open);
   };
 
-  const [showPopup, setShowPopup] = useState(false);
+  const handleLogout = () => {
+    localStorage.removeItem("userinfo");
+    localStorage.removeItem("token");
+
+    navigate("/login");
+  };
 
   function handleClickBtn() {
     alert("Button is focused ");
@@ -73,48 +86,32 @@ const Navbar = () => {
         </NavLink>
       </div>
 
-      <div
-        onMouseEnter={() => setShowPopup(true)}
-        onMouseLeave={() => setShowPopup(false)}
-        className="relative flex justify-around gap-16 hidden md:block "
-      >
-        <div className="cursor-pointer absolute ">
-          <Link to="/login">Login </Link>/ <Link to="/register">Register</Link>
+     
+
+      <div className="relative flex justify-around gap-16 items-center">
+        {/* Logout / Login Register */}
+        <div className="cursor-pointer">
+          {data && (data.role === "user" || data.role === "admin") ? (
+            <button className="cursor-pointer" onClick={handleLogout}>
+              Logout
+            </button>
+          ) : (
+            <>
+              <Link to="/login">Login</Link> /
+              <Link to="/register">Register</Link>
+            </>
+          )}
         </div>
 
-        {showPopup && (
-          <div className="absolute top-8 right-0 bg-white shadow-lg p-5 rounded-lg w-64 z-50">
-            <div className="flex justify-between">
-              <h2 className="text-lg font-semibold mb-3">Login</h2>
+        {/* User Dashboard */}
+        {data?.role === "user" && <Link to="/user">User Dashboard</Link>}
 
-              <Link to="/register" className="hover:text-red-500">
-                Click on Account
-              </Link>
-            </div>
-
-            <input
-              type="text"
-              placeholder="Email"
-              className="border w-full px-2 py-1 rounded mb-3"
-            />
-            <input
-              type="password"
-              placeholder="Password"
-              className="border w-full px-2 py-1 rounded mb-3"
-            />
-            <button className="w-full py-2 bg-red-600 text-white rounded hover:bg-red-700">
-              Login
-            </button>
-          </div>
-        )}
-
-
-
+        {/* Admin Dashboard */}
+        {data?.role === "admin" && <Link to="/admin">Admin Dashboard</Link>}
       </div>
 
-
       <div className="relative hidden md:block">
-      <div className="absolute top-2 left-12 cursor-pointer">
+        <div className="absolute top-2 left-12 cursor-pointer">
           <IoMdSearch size={30} />
         </div>
 
@@ -122,15 +119,12 @@ const Navbar = () => {
           <FaRegHeart size={25} />
         </div>
 
-
-
         <div className="absolute top-2 left-35 relative cursor-pointer">
           <FaCartPlus size={24} />
           <div className="absolute -top-2 -right-2 bg-green-600 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full">
             0
           </div>
-      </div>
-
+        </div>
       </div>
 
       {/* For mobile screen */}
